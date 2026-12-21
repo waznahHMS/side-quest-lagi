@@ -1,6 +1,6 @@
 # Architecture
 
-Next.js App Router + React + TypeScript, Tailwind CSS, Lucide icons. Deployable on Vercel with no environment variables for demo. Browser localStorage stores a single synthetic state object and demo role/market controls show both sides of the marketplace.
+Next.js App Router + React + TypeScript, Tailwind CSS, Lucide icons. Deployable on Vercel with no environment variables for demo. Browser localStorage stores marketplace records, demo accounts with salted PIN digests, and session identity. Account IDs scope saved quests, applications and owner listings.
 
 src/app: UI and global styles
 src/lib/markets.ts: explicit ISO country/currency, IANA time zone, location and formatting configuration
@@ -11,4 +11,4 @@ supabase/migrations: draft PostgreSQL schema and authorization foundation
 ## Planned backend
 Supabase Auth with email confirmation; profiles bound to auth.uid(). RLS restricts reads. Sensitive workflow writes via reviewed server-side RPCs that verify roles, ownership, market, status and capacity. Store timestamps as UTC; format using listing market time zone. Store monetary amounts as exact integer minor units and currency per market. Never sum across currencies. Use idempotent completion transactions for XP and certificate issuance; payments remain independently recorded.
 
-Demo is not authenticated. It is not shared across browsers and its data can be edited by the browser owner. Do not use real user data or claim secure verification. Production requires RLS/RPC tests, server validation and abuse prevention.
+Demo authentication is local-only and not secure; all storage is client-editable. Do not use real passwords or personal details. It is not shared across browsers and its data can be edited by the browser owner. Do not use real user data or claim secure verification. Production requires RLS/RPC tests, server validation and abuse prevention.

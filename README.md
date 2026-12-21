@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. Switch market and role directly in the demo. All records are fictional and stored in this browser only. There are no real payments, accounts, job listings or verification.
+Open http://localhost:3000. Sign in with a preconfigured account (quester / 1234 or owner / 1234), or register a fictional username and demo PIN. Switch market after sign-in. All records are fictional and stored in this browser only. There are no real payments, secure accounts, job listings or verification.
 
 ```sh
 npm run typecheck
@@ -20,7 +20,7 @@ npm run build
 
 ## Demo walkthrough
 
-Select a market, apply for a listing as Quester, switch to Quest Owner and open Applicants, approve, switch back to Quester > Quest log and confirm then submit completion. Owner verifies completion and separately records payment; Quester downloads a demo certificate. Refresh to verify persistence. Switch markets to check independent totals. Reset demo clears all simulated records.
+Select a market, apply for a listing as Quester, sign out and sign in as owner and open Applicants, approve, sign out and sign in as quester > Quest log and confirm then submit completion. Owner verifies completion and separately records payment; Quester downloads a demo certificate. Refresh to verify persistence. Switch markets to check independent totals. Reset demo clears all simulated records.
 
 ## Deployment
 
