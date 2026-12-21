@@ -21,3 +21,10 @@
 - [ ] User reviews and submits personally
 
 No paid services, real personal data or actual payments for hackathon simulation. Defer production identity verification, multi-applicant capacity, payment integrations, local language translations and legal review until after the event.
+
+## Proposal-alignment priority
+- [x] Local demo account roles, markets, transparent shift details
+- [x] Booking capacity, withdrawal and overlap checks in client simulation
+- [x] Observed checklist, correction and agreed printable work record
+- [ ] End-to-end judge walkthrough and one-minute video (10 MB maximum)
+- [ ] Production server enforcement and real user validation after hackathon

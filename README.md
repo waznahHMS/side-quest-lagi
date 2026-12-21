@@ -1,37 +1,23 @@
-# Side Quest Lagi (SQL)
+# Side Quest Lagi
+**Spare days. Paid Quests.** | Code Storm Hackathon 2026 — Future of Work and Entrepreneurship
 
-A localized micro-employment marketplace demo for Brunei and South Asia. Quest Owners post assignments, Questers apply and earn XP after simulated verified completion. Pakistan is the primary South Asian demo; Bangladesh and India are additional simulated markets.
+Brunei-first micro-employment marketplace for paid shifts or assignments lasting up to seven days. Additional South Asian demo markets: Pakistan, Bangladesh and India. All listings, accounts, observations and amounts are fictional. The current Next.js implementation is a client-side hackathon simulator, not a production hiring platform.
 
-## Quick start
+## Run
+Node.js 20.9+; npm install, npm run dev. npm run build and npm run typecheck for verification.
+Live demo: https://side-quest-lagi-demo.vercel.app/
 
-Requires Node.js 20.9+ and npm.
+## Judge walkthrough
+1. Pick Brunei and log in as `quester` (PIN 1234) or click Demo Quester. Market crew, Gadong, BND 45, Saturday 9–4, two extra positions, one already booked.
+2. Apply; sign out and enter Demo Owner to approve. The opening count reaches zero. Before the shift starts, sign in as Quester and withdraw. Reopen the listing without another post.
+3. Enter Demo Replacement and apply; Owner approves. Replacement confirms participation and receives fictional meeting point. Owner can test issuing a record early or to the withdrawn applicant; both are blocked.
+4. In Owner Applicants select Advance demo clock to shift end for the replacement. Replacement submits completion. Owner selects observed tasks and writes a specific observation.
+5. Quester requests correction if needed; Owner revises and sends again. Quester accepts. Only then does the printable HTML work record and XP become available. Payment status is separate.
+6. Try overlapping listings: an owner cannot approve a worker already booked for an overlapping shift. Switch market for Pakistan (PKR) and repeat independently.
 
-```sh
-npm install
-npm run dev
-```
-
-Open http://localhost:3000. Sign in with a preconfigured account (quester / 1234 or owner / 1234), or register a fictional username and demo PIN. Switch market after sign-in. All records are fictional and stored in this browser only. There are no real payments, secure accounts, job listings or verification.
-
-```sh
-npm run typecheck
-npm run build
-```
-
-## Demo walkthrough
-
-Select a market, apply for a listing as Quester, sign out and sign in as owner and open Applicants, approve, sign out and sign in as quester > Quest log and confirm then submit completion. Owner verifies completion and separately records payment; Quester downloads a demo certificate. Refresh to verify persistence. Switch markets to check independent totals. Reset demo clears all simulated records.
+All four preset accounts (quester, replacement, booked and owner) use PIN 1234. Data, demo sessions and PIN digests persist only in the same browser. Reset demo restores seeded listings and booking. v3 uses new demo records, retaining separately stored accounts; older v2 records are not overwritten.
+## Documentation
+[Product](PRODUCT.md) · [Brand](BRAND.md) · [Architecture](ARCHITECTURE.md) · [Database](DATABASE.md) · [Roadmap](ROADMAP.md)
 
 ## Deployment
-
-Import this repository into Vercel with the Next.js preset; no environment variables are needed for the demo. Confirm free-plan eligibility before deploying; do not enable paid integrations. For future Supabase integration see DATABASE.md and .env.example. The schema is a draft, not applied or verified against a live database.
-
-## Documentation
-
-- [Product](PRODUCT.md)
-- [Brand](BRAND.md)
-- [Architecture](ARCHITECTURE.md)
-- [Database](DATABASE.md)
-- [Roadmap](ROADMAP.md)
-
-Code Storm Hackathon 2026 prototype. BN/BND, PK/PKR, BD/BDT and IN/INR markets are isolated; there is no currency conversion. Rates are illustrative, not wage guidance. Build and runtime testing remain pending.
+Vercel Hobby demo, no secrets or paid integrations. Supabase schema is draft and not applied; production server-side checks, identity, labor eligibility and dispute mechanisms are future work.

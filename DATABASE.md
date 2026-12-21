@@ -11,3 +11,6 @@ RLS enabled on all tables. Authenticated users can read their own profiles and r
 applied -> accepted or declined -> active -> submitted -> completed. Payment status independent. Before production: validate policies using two owners, two questers and cross-market access, check duplicate completion, test concurrent acceptance capacity, implement private evidence storage and review local employment rules.
 
 To provision later, create an approved free Supabase project, review and apply the migration using the SQL editor or Supabase CLI, set project URL and publishable key in .env.local and Vercel; then implement authenticated RPCs and replace demo repository adapters. Do not run migration against any existing unrelated project.
+
+## v3 additional schema requirements (not yet migrated)
+Quest start/end, max seven-day duration, public area, private meeting point, permanent staffing, extra slots, pay terms, lifting kg, task checklist; withdrawal timestamp; record/task observations and correction/acceptance status. Server must check verified booking, shift end, owner ownership, capacity and overlap in atomic transactions. Store meeting point separately with booked-worker-only reads. The existing migration is only the earlier draft foundation.

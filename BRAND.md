@@ -13,3 +13,5 @@ Typography: intended Manrope headings and Inter body, with system fallbacks in b
 Employer experience: clear administrative layout, pay and applicant workflow prioritized.
 Quester experience: quest terminology, XP and rank, no competitive leaderboard or penalties.
 Use accessible contrasts, keyboard focus, plain language and responsive cards. Do not use gold text on cream for essential information without checking contrast.
+
+Official tagline: Spare days. Paid Quests.

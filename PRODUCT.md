@@ -1,27 +1,11 @@
-# Product requirements v1.0
+# Product requirements — Code Storm 2026
 
-Side Quest Lagi is a two-sided micro-employment marketplace. Its initial audience is students, job seekers, freelancers and local SMEs needing temporary assistance.
+Side Quest Lagi | Spare days. Paid Quests. | Future of Work and Entrepreneurship
 
-## Markets
-Brunei is the home market; Pakistan is the primary South Asian demonstration. Bangladesh and India illustrate further regional expansion. All sample listings, employers, amounts and users are fictional. Market selection is a location preference, not nationality or immigration status. English UI; local currency, region and time zone. No exchange-rate conversion. Rates are examples only.
+A Brunei-first web marketplace for shifts of up to seven days. Students and adults seeking occasional work see total compensation, location area, date, duties, lifting and payment timing before applying. Businesses see permanent staffing and extra openings separately; an approved booking fills an opening, a timely withdrawal restores it. Confirmed workers receive the meeting point. Scheduling overlap checks prevent double booking.
 
-## Roles
-Quest Owner: professional portal for listing, review, approval, completion verification and payment status.
-Quester: discover and save work, apply, confirm participation, submit completion, track experience and download certificates.
-Admin: future moderation, disputes and user safety.
+The distinctive feature is an agreed work record. A worker submits completion after the shift ends. The owner selects observed checklist tasks and writes a concrete observation. The worker can accept or request correction. A withdrawn or unconfirmed applicant cannot receive a record, early issuance is blocked, and a pending/disputed record is not downloadable. Accepted records show business, date, tasks and observation without private contact details. XP is secondary to credible work experience.
 
-## P0 demo
-- Market switching and local demo sign-up/sign-in/sign-out; role bound to account
-- Search by skill/title and filter category or location
-- Transparent total compensation and estimated hours
-- Create assignments; simulate applicant review and approval
-- Confirm participation, submit completion and verify
-- Record payment separately from work completion
-- Award XP once per completed assignment; downloadable demonstration certificate
-- Browser persistence and reset
+Demo markets: Brunei (primary), Pakistan (primary South Asian simulation), Bangladesh, India. English UI, local currencies and time zones; fictional sample listings only. Auth/accounts/booking/validation are browser simulations, not secure server checks.
 
-## Acceptance
-Run BN and PK independently: publish, search, apply, approve, confirm, submit, verify, record payment and download certificate. Refresh and confirm state. Switching markets must not mix applications or totals. Multiple fictional Questers may apply; acceptance respects position capacity in the browser simulation.
-
-## Future production
-Real accounts, authorization, multi-party collaboration, private evidence, moderation, employer verification, notification, job expiry, dispute and refund handling, market-specific legal review and accessibility testing. No sensitive identity documents, religion, gender exclusion filters or real payments in this public prototype.
+Proposed four-week demand test: three Brunei-Muara vendors, 15 adult students; compare mock group-chat post with SQL listing, alternate order, count clarification messages and ask participants to identify pay, hours and location unaided. Aim for 12/15 correct responses, fewer follow-up messages and at least two repeat-use vendors. Test posting fee later; applications remain free. These are targets, not measured outcomes.
