@@ -129,3 +129,11 @@ body{background:radial-gradient(ellipse at 10% 0%,#fffdf8 0,transparent 46%),var
 .crew-preference{background:#fffefa;border-left:3px solid #d4a373}
 .pocket-money-card{width:min(100%,285px)}
 @media(max-width:639px){.pocket-money-card{width:100%}.crew-preference button{flex:1 1 42%}}
+
+.pay-planner,.coverage-box,.payment-panel{border:1px solid #dedbce;background:#f6f3eb;border-radius:13px;padding:13px}
+.pay-planner summary{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:13px;font-weight:700;color:#236b62;min-height:36px;padding:2px 0}
+.pay-planner[open] summary{margin-bottom:9px}
+.pay-planner .field{padding:8px;font-size:13px}
+.coverage-track{height:8px;border-radius:100px;background:#dedbd0;overflow:hidden}.coverage-track>span{display:block;height:100%;background:#287d72;border-radius:100px}
+.clash-note{background:#f6e9dc;color:#6f3f25;font-size:12px;padding:10px;border-radius:9px;font-weight:600}
+.payment-panel{border-left:3px solid #d4a373}

@@ -32,3 +32,9 @@ No paid services, real personal data or actual payments for hackathon simulation
 - [x] Replace experience points with pocket-money received, awaiting payment and booked potential
 - [x] Owner-declared crew and Quester discovery preference
 - [ ] Review crew-composition use and employment regulations before any real-world launch
+
+- [x] Add take-home planning and effective hourly compensation
+- [x] Add upcoming schedule and pre-application conflict warning
+- [x] Add employer coverage/payroll estimate and work conditions
+- [x] Add Work Passport and payment receipt/correction workflow
+- [ ] Validate interest in Pakistan with consenting adult workers and local employers; measure acceptance, payment disputes and repeat usage
