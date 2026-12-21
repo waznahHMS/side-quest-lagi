@@ -8,14 +8,14 @@ Node.js 20.9+; npm install, npm run dev. npm run build and npm run typecheck for
 Live demo: https://side-quest-lagi-demo.vercel.app/
 
 ## Judge walkthrough
-1. Pick Brunei and log in as `quester` (PIN 1234) or click Demo Quester. Market crew, Gadong, BND 45, Saturday 9–4, two extra positions, one already booked.
-2. Apply; sign out and enter Demo Owner to approve. The opening count reaches zero. Before the shift starts, sign in as Quester and withdraw. Reopen the listing without another post.
-3. Enter Demo Replacement and apply; Owner approves. Replacement confirms participation and receives fictional meeting point. Owner can test issuing a record early or to the withdrawn applicant; both are blocked.
+1. Pick Brunei and log in as `quester` (PIN 1234) or click Quester. Market crew, Gadong, BND 45, Saturday 9–4, two extra positions, one already booked.
+2. Apply; sign out and enter Quest Owner to approve. The opening count reaches zero. Before the shift starts, sign in as Quester and withdraw. Reopen the listing without another post.
+3. Create a second Quester account or sign in with the optional test account `replacement` and apply; Owner approves. Replacement confirms participation and receives fictional meeting point. Owner can test issuing a record early or to the withdrawn applicant; both are blocked.
 4. In Owner Applicants select Advance demo clock to shift end for the replacement. Replacement submits completion. Owner selects observed tasks and writes a specific observation.
 5. Quester requests correction if needed; Owner revises and sends again. Quester accepts. Only then does the printable HTML work record becomes available. The amount is awaiting payment until the Owner records payment; then it appears as pocket money received.
 6. Try overlapping listings: an owner cannot approve a worker already booked for an overlapping shift. Switch market for Pakistan (PKR) and repeat independently.
 
-All four preset accounts (quester, replacement, booked and owner) use PIN 1234. Data, demo sessions and PIN digests persist only in the same browser. Reset demo restores seeded listings and booking. v3 uses new demo records, retaining separately stored accounts; older v2 records are not overwritten.
+The sign-in screen offers exactly two role shortcuts: Quester and Quest Owner (handles `quester` and `owner`, PIN 1234). Optional maintainer-test Quester accounts `replacement` and `booked` use the same disposable PIN, and are not exposed as separate roles. Data, demo sessions and PIN digests persist only in the same browser. Reset demo restores seeded listings and booking. v3 uses new demo records, retaining separately stored accounts; older v2 records are not overwritten.
 ## Documentation
 [Product](PRODUCT.md) · [Brand](BRAND.md) · [Architecture](ARCHITECTURE.md) · [Database](DATABASE.md) · [Roadmap](ROADMAP.md)
 
