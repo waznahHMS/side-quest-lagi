@@ -1,6 +1,6 @@
 # Side Quest Lagi (SQL)
 
-A localized micro-employment marketplace demo for Brunei and Pakistan. Quest Owners post assignments, Questers apply and earn XP after simulated verified completion.
+A localized micro-employment marketplace demo for Brunei and South Asia. Quest Owners post assignments, Questers apply and earn XP after simulated verified completion. Pakistan is the primary South Asian demo; Bangladesh and India are additional simulated markets.
 
 ## Quick start
 
@@ -18,6 +18,10 @@ npm run typecheck
 npm run build
 ```
 
+## Demo walkthrough
+
+Select a market, apply for a listing as Quester, switch to Quest Owner and open Applicants, approve, switch back to Quester > Quest log and confirm then submit completion. Owner verifies completion and separately records payment; Quester downloads a demo certificate. Refresh to verify persistence. Switch markets to check independent totals. Reset demo clears all simulated records.
+
 ## Deployment
 
 Import this repository into Vercel with the Next.js preset; no environment variables are needed for the demo. Confirm free-plan eligibility before deploying; do not enable paid integrations. For future Supabase integration see DATABASE.md and .env.example. The schema is a draft, not applied or verified against a live database.
@@ -30,4 +34,4 @@ Import this repository into Vercel with the Next.js preset; no environment varia
 - [Database](DATABASE.md)
 - [Roadmap](ROADMAP.md)
 
-Code Storm Hackathon 2026 prototype. Brunei and Pakistan markets are isolated and use BND and PKR respectively. All rates are illustrative, not wage guidance.
+Code Storm Hackathon 2026 prototype. BN/BND, PK/PKR, BD/BDT and IN/INR markets are isolated; there is no currency conversion. Rates are illustrative, not wage guidance. Build and runtime testing remain pending.
