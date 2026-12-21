@@ -15,3 +15,5 @@ Demo authentication is local-only and not secure; all storage is client-editable
 
 ## Code Storm proposal alignment (v3)
 Local demo clock per market gates completion and early-record attempts. Booking capacity and overlapping time intervals are checked at approval. Withdrawal before start releases capacity. Meeting point is conditionally shown in the Quester log; it is not secured against local browser inspection. Task review and correction states precede completion and export. The new simulation uses a versioned localStorage key and fresh seeds; account storage is retained. Real backend rules must repeat every check transactionally with RLS and private location storage.
+
+Guided scenarios are deterministic fixtures in `src/lib/scenarios.ts`. The selected market's built-in quest IDs are restored, their applications and saves replaced, and the simulated clock set independently. Role switches retain state. Other market fixtures and custom quests are retained. Responsive layouts use fluid widths, adaptive grids, touch targets and reduced-motion support.
