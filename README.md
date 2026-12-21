@@ -24,3 +24,5 @@ Vercel Hobby demo, no secrets or paid integrations. Supabase schema is draft and
 
 ## Guided demo lab
 Use the scenario selector on sign-in or open **Guided demo lab** in either dashboard. Ten checkpoints cover discovery, final-slot approval, withdrawal, overlap rejection, replacement, completion, observation, review, correction and agreed work record. Switch demo roles without resetting progress. Loading a checkpoint resets seeded listings/applications/saves in the selected market and rewinds or advances its simulation clock; custom listings remain. Reset demo clears all fictional market data. The two product roles are Quester and Quest Owner; replacement and booked worker are fictional Quester personas. No real payments, authentication or accredited certificates.
+
+The field-guide design uses original generated outdoor imagery, warm Guild & Co. colors and a responsive quest trail. See BRAND.md for design rationale and references.
