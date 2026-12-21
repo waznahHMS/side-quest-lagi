@@ -11,10 +11,10 @@
 Typography: intended Manrope headings and Inter body, with system fallbacks in build to avoid external font dependencies. Brand mark: compass icon plus SQL wordmark, preliminary.
 
 Employer experience: clear administrative layout, pay and applicant workflow prioritized.
-Quester experience: quest terminology, XP and rank, no competitive leaderboard or penalties.
+Quester experience: quest terminology, pocket money received, progress through the work lifecycle and no competitive leaderboard or penalties.
 Use accessible contrasts, keyboard focus, plain language and responsive cards. Do not use gold text on cream for essential information without checking contrast.
 
 Official tagline: Spare days. Paid Quests.
 
 ## Field guide visual direction (December 2026)
-A comfortable, original modern adventurer's guild. Keep the approved colors, use warm paper surfaces and the existing sans-serif typography for work-related information, with Georgia editorial display type on the welcome and dashboard hero only. The Quester experience introduces a compass rank emblem, earned-XP progress, category icons, tactile cards and a five-stage quest trail. Employer screens retain a restrained, professional treatment. The generated, original field-guide photograph is compressed to WebP and embedded in the CSS for an offline-friendly asset path; and deliberately secondary to readable information. Behance references (design principles only): The Quiet Quest (Julie Paupert), TheTrail App and Trekker (Evren Seven). No reference artwork or interface is reproduced. The work record and money remain primary information.
+A comfortable, original modern adventurer's guild. Keep the approved colors, use warm paper surfaces and the existing sans-serif typography for work-related information, with Georgia editorial display type on the welcome and dashboard hero only. The Quester experience introduces a pocket money wallet, category icons, tactile cards and a five-stage quest trail. Employer screens retain a restrained, professional treatment. The generated, original field-guide photograph is compressed to WebP and embedded in the CSS for an offline-friendly asset path; and deliberately secondary to readable information. Behance references (design principles only): The Quiet Quest (Julie Paupert), TheTrail App and Trekker (Evren Seven). No reference artwork or interface is reproduced. The work record and pocket money remain primary information. Crew chips communicate owner-declared work context with text and a people icon, not stereotypical gender colors.

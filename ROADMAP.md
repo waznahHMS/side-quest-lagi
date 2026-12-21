@@ -28,3 +28,7 @@ No paid services, real personal data or actual payments for hackathon simulation
 - [x] Observed checklist, correction and agreed printable work record
 - [ ] End-to-end judge walkthrough and one-minute video (10 MB maximum)
 - [ ] Production server enforcement and real user validation after hackathon
+
+- [x] Replace experience points with pocket-money received, awaiting payment and booked potential
+- [x] Owner-declared crew and Quester discovery preference
+- [ ] Review crew-composition use and employment regulations before any real-world launch

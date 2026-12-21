@@ -4,16 +4,16 @@ Next.js App Router + React + TypeScript, Tailwind CSS, Lucide icons. Deployable 
 
 src/app: UI and global styles
 src/lib/markets.ts: explicit ISO country/currency, IANA time zone, location and formatting configuration
-src/lib/demo.ts: fictional seed records, status and rank model
+src/lib/demo.ts: fictional seed records, status, crew discovery preference and pocket money calculations
 src/lib/supabase.ts: optional client factory, not connected to demo state
 supabase/migrations: draft PostgreSQL schema and authorization foundation
 
 ## Planned backend
-Supabase Auth with email confirmation; profiles bound to auth.uid(). RLS restricts reads. Sensitive workflow writes via reviewed server-side RPCs that verify roles, ownership, market, status and capacity. Store timestamps as UTC; format using listing market time zone. Store monetary amounts as exact integer minor units and currency per market. Never sum across currencies. Use idempotent completion transactions for XP and certificate issuance; payments remain independently recorded.
+Supabase Auth with email confirmation; profiles bound to auth.uid(). RLS restricts reads. Sensitive workflow writes via reviewed server-side RPCs that verify roles, ownership, market, status and capacity. Store timestamps as UTC; format using listing market time zone. Store monetary amounts as exact integer minor units and currency per market. Never sum across currencies. Use idempotent completion transactions for work record issuance; payments remain independently recorded.
 
 Demo authentication is local-only and not secure; all storage is client-editable. Do not use real passwords or personal details. It is not shared across browsers and its data can be edited by the browser owner. Do not use real user data or claim secure verification. Production requires RLS/RPC tests, server validation and abuse prevention.
 
 ## Code Storm proposal alignment (v3)
 Local demo clock per market gates completion and early-record attempts. Booking capacity and overlapping time intervals are checked at approval. Withdrawal before start releases capacity. Meeting point is conditionally shown in the Quester log; it is not secured against local browser inspection. Task review and correction states precede completion and export. The new simulation uses a versioned localStorage key and fresh seeds; account storage is retained. Real backend rules must repeat every check transactionally with RLS and private location storage.
 
-Guided scenarios are deterministic fixtures in `src/lib/scenarios.ts`. The selected market's built-in quest IDs are restored, their applications and saves replaced, and the simulated clock set independently. Role switches retain state. Other market fixtures and custom quests are retained. Responsive layouts use fluid widths, adaptive grids, touch targets and reduced-motion support.
+Crew preferences are stored by demo account ID, and filters match owner-declared listing values in the selected market. New postings require a declared crew. The v3 localStorage migration preserves applications, clocks and saves; known fictional fixtures receive their seeded compositions, while old custom listings are unspecified. Wallet calculations distinguish received, awaiting and booked potential; currency totals remain market-specific. Responsive layouts use fluid widths, adaptive grids, touch targets and reduced-motion support.

@@ -12,7 +12,7 @@ Live demo: https://side-quest-lagi-demo.vercel.app/
 2. Apply; sign out and enter Demo Owner to approve. The opening count reaches zero. Before the shift starts, sign in as Quester and withdraw. Reopen the listing without another post.
 3. Enter Demo Replacement and apply; Owner approves. Replacement confirms participation and receives fictional meeting point. Owner can test issuing a record early or to the withdrawn applicant; both are blocked.
 4. In Owner Applicants select Advance demo clock to shift end for the replacement. Replacement submits completion. Owner selects observed tasks and writes a specific observation.
-5. Quester requests correction if needed; Owner revises and sends again. Quester accepts. Only then does the printable HTML work record and XP become available. Payment status is separate.
+5. Quester requests correction if needed; Owner revises and sends again. Quester accepts. Only then does the printable HTML work record becomes available. The amount is awaiting payment until the Owner records payment; then it appears as pocket money received.
 6. Try overlapping listings: an owner cannot approve a worker already booked for an overlapping shift. Switch market for Pakistan (PKR) and repeat independently.
 
 All four preset accounts (quester, replacement, booked and owner) use PIN 1234. Data, demo sessions and PIN digests persist only in the same browser. Reset demo restores seeded listings and booking. v3 uses new demo records, retaining separately stored accounts; older v2 records are not overwritten.
@@ -22,7 +22,7 @@ All four preset accounts (quester, replacement, booked and owner) use PIN 1234. 
 ## Deployment
 Vercel Hobby demo, no secrets or paid integrations. Supabase schema is draft and not applied; production server-side checks, identity, labor eligibility and dispute mechanisms are future work.
 
-## Guided demo lab
-Use the scenario selector on sign-in or open **Guided demo lab** in either dashboard. Ten checkpoints cover discovery, final-slot approval, withdrawal, overlap rejection, replacement, completion, observation, review, correction and agreed work record. Switch demo roles without resetting progress. Loading a checkpoint resets seeded listings/applications/saves in the selected market and rewinds or advances its simulation clock; custom listings remain. Reset demo clears all fictional market data. The two product roles are Quester and Quest Owner; replacement and booked worker are fictional Quester personas. No real payments, authentication or accredited certificates.
+## Crew preferences and pocket money
+Owners select the expected work crew (mixed, all-male or all-female) when posting. Questers set their own discovery filter; any crew is available by default. This is a stated work-environment preference, not inferred gender or automated applicant eligibility. The listing identifies the owner-declared composition. Older custom listings show Crew not specified until reposted. Pocket money received only includes completed, agreed and payment-recorded assignments in the selected currency. Booked potential and awaiting payment are separate. Demo accounts can switch via sign-out and sign-in without resetting progress.
 
 The field-guide design uses original generated outdoor imagery, warm Guild & Co. colors and a responsive quest trail. See BRAND.md for design rationale and references.
