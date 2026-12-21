@@ -137,3 +137,40 @@ body{background:radial-gradient(ellipse at 10% 0%,#fffdf8 0,transparent 46%),var
 .coverage-track{height:8px;border-radius:100px;background:#dedbd0;overflow:hidden}.coverage-track>span{display:block;height:100%;background:#287d72;border-radius:100px}
 .clash-note{background:#f6e9dc;color:#6f3f25;font-size:12px;padding:10px;border-radius:9px;font-weight:600}
 .payment-panel{border-left:3px solid #d4a373}
+
+
+/* Bottom guild dock: stable across role-specific views and safe-area aware. */
+.dashboard-shell{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+#workspace-content{scroll-margin-top:20px}
+.floating-dock{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;display:flex;gap:5px;width:max-content;max-width:calc(100% - 24px);padding:7px;border:1px solid #d4a37375;border-radius:24px;background:#142d32f5;color:#f7f4ed;box-shadow:0 10px 35px #142d3240,0 2px 8px #142d3225;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.dock-item{position:relative;display:flex;flex:1 1 0;min-width:94px;min-height:60px;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 13px;border:1px solid transparent;border-radius:17px;background:transparent;color:#e5e4d8;font-size:11px;font-weight:600;line-height:1.2;transition:background-color 180ms ease,color 180ms ease,transform 160ms ease,border-color 180ms ease}
+.dock-item[aria-pressed="true"]{background:#d4a373;color:#142d32;border-color:#e8c9a8;box-shadow:0 2px 9px #101d2530}
+.dock-item:focus-visible{outline:2px solid #f7f4ed;outline-offset:3px}
+.dock-icon{flex:none;transition:transform 180ms cubic-bezier(.2,.75,.3,1)}
+.dock-short{display:none}
+.workspace-view{animation:workspace-in 220ms cubic-bezier(.2,.75,.3,1) both}
+@keyframes workspace-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.btn,.secondary{transition:background-color 160ms ease,box-shadow 160ms ease,transform 160ms ease}
+.btn:active:not(:disabled),.secondary:active:not(:disabled),.dock-item:active{transform:scale(.97)}
+.quest-card{transition:transform 200ms ease,box-shadow 200ms ease,border-color 200ms ease}
+.quest-card-top button[aria-pressed="true"]{background:#e6eee4;border-color:#94b3a2}
+.quest-card-top button svg{transition:transform 170ms ease}
+.quest-card-top button:active svg{transform:scale(.86)}
+@media(hover:hover) and (pointer:fine){
+ .dock-item:not([aria-pressed="true"]):hover{background:#ffffff12;color:#fff}
+ .dock-item:hover .dock-icon{transform:translateY(-2px)}
+ .quest-card:hover{transform:translateY(-3px)}
+ .btn:hover:not(:disabled),.secondary:hover:not(:disabled){box-shadow:0 4px 12px #142d3218}
+}
+@media(max-width:639px){
+ .floating-dock{bottom:calc(10px + env(safe-area-inset-bottom,0px));width:calc(100% - 24px);max-width:450px;padding:5px;gap:2px;border-radius:22px}
+ .dock-item{min-width:44px;min-height:58px;padding:7px 2px;border-radius:15px;font-size:10px}
+ .dock-long{display:none}.dock-short{display:inline}
+ .dashboard-shell{padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))}
+}
+@media(prefers-reduced-motion:reduce){
+ .workspace-view{animation:none}
+ .dock-item,.dock-icon,.quest-card,.btn,.secondary,.quest-card-top button svg{transition:none!important}
+ .dock-item:hover .dock-icon,.dock-item:active,.quest-card:hover,.btn:active,.secondary:active,.quest-card-top button:active svg{transform:none}
+}
+@media print{.floating-dock{display:none!important}.dashboard-shell{padding-bottom:0}}

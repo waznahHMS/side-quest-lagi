@@ -37,3 +37,5 @@ The field-guide design uses original generated outdoor imagery, warm Guild & Co.
 
 ## Account profiles (local demo)
 Each Quester or Quest Owner can edit a role-specific profile under My profile. Profile data persists per account ID in the existing demo state; crew preference remains private to discovery. Questers share their self-described skills, languages, availability and experience with owners reviewing applications. Owner business details and work practices appear on quest cards, and the business name is used for future postings. No real contact details, IDs, documents or verification are collected. Existing listing titles and work history are preserved. Profile data is local to this browser, not secure or synchronized. Production will require explicit field-level sharing permissions and validated profile updates.
+
+Navigation: role-specific floating bottom dock with keyboard-accessible labels, safe-area spacing, responsive layout and reduced-motion-aware transitions.
