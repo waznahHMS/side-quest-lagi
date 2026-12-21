@@ -105,7 +105,7 @@ body{background:radial-gradient(ellipse at 10% 0%,#fffdf8 0,transparent 46%),var
 .auth-headline span{display:block;color:#e0b78e}
 .role-preview{background:#142d32b8;backdrop-filter:blur(4px)}
 .auth-panel{border-radius:24px}
-@media(min-width:1024px){.auth-hero{position:sticky;top:28px;min-height:700px}.auth-hero>div:first-child{margin-bottom:auto}.auth-layout{padding-top:28px;padding-bottom:28px;align-items:start}}
+@media(min-width:1024px){.auth-hero{position:sticky;top:28px;min-height:700px;align-self:start}.auth-hero>div:first-child{margin-bottom:auto}.auth-layout{padding-top:28px;padding-bottom:28px;align-items:start}}
 @media(max-width:639px){
  .auth-hero{min-height:0;padding:24px}
  .auth-headline{font-size:clamp(2.1rem,11vw,3rem)}
