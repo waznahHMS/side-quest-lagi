@@ -1,9 +1,7 @@
 node_modules/
 .next/
-out/
-.vercel/
+.env
+.env.local
+prisma/dev.db*
 *.tsbuildinfo
-.env*
-!.env.example
-
-.sql-data/
+next-env.d.ts

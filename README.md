@@ -1,19 +1,22 @@
-# Side Quest Lagi v2 · Modern Quest Board
-Gamified short-term paid work and paid-volunteer marketplace. Fictional prototype, not a production employment or payment service.
+# Side Quest Lagi — Editorial Bento demo
+A fictional part-time and paid volunteer gig marketplace for Questers and Bosses. Built with Next.js 15, TypeScript, Tailwind, Lucide and Leaflet. This hosted version uses browser localStorage only. No SQL database, real authentication, actual payments or shared cross-device data is connected.
 
-## Run locally
-Requires Node.js 22.13+ (Node 24 recommended).
+## Run
+Node.js 22 or 24 recommended.
 ```sh
-npm install
+npm ci
 npm run dev
 ```
-Open http://127.0.0.1:3000. The local-only API initializes `.sql-data/side-quest-lagi.sqlite` on first run with nine-market fixtures, dummy accounts and completed/incoming applications. Local SQL is the source of truth; browser snapshots provide a fallback. No external account or API key. For production build: npm run build && npm start. Hosted Vercel uses browser localStorage because ephemeral serverless disks cannot safely persist SQLite; no database or paid service is provisioned. 
-Use quick Quester View or Boss View. Demo usernames quester / owner; PIN 1234. Use only fictional names and DEMO- account numbers. 
-## Pages
-/quests, /map, /rewards, /profile, /settings, /applications, /saved. Regional filters, role switch, three-step onboarding and posting, unchecked consent, urgent timers, schedule conflicts, work-record agreement and separate receipt confirmation, certificate cards, file previews, export and demo deletion. Map uses approximate city-center pins in an offline schematic; no map tiles or live GPS. Languages/timezones stored as preferences; English UI and listing-market clock remain authoritative. Region options use principal administrative divisions, not every subdistrict. 
-## SQL
-database/schema.sql and database/seed.sql; runtime seed source src/lib/demo.ts. Local API is loopback-only and demo-only; no secure auth/RLS, no concurrent multi-user support, no real banking. Supabase migrations remain draft future production path. Legal copy is draft only. 
-## Deployment
-Existing GitHub and Vercel project. No secrets, real personal data, paid services or contest submission.
+Open http://localhost:3000/login. Use Demo Quester or Demo Boss. Sign out before changing accounts. Demo signup requires a fictional email ending in .invalid and an invented password. Do not enter real personal, financial or identity details.
 
-The refreshed seed contains 99 quests, 54 applications, 27 agreed records, nine submitted work items for immediate Boss review and preloaded fictional bank preferences. Limited timers use a browser-persisted simulation anchor. Reset demo restarts the fictional clock without deleting saved profiles/preferences.
+## Judge walkthrough
+1. Demo Quester → Open Quests. Filter Brunei or Pakistan; open a listing, tick consent and apply.
+2. Sign out and sign in as Demo Boss in the **same browser**. Open Applicants and accept the application, then complete and issue a certificate and simulated payout.
+3. Sign out and return as Demo Quester. Check Rewards, including pocket money and application status.
+4. Explore limited quests, regional map, profiles and settings. Reset from Settings to restore the demo and timers; this explicitly clears this browser's demo data.
+5. Register a synthetic disposable account to test separate sign-in, export and deletion.
+
+## Data and architecture
+The localStorage state holds fictional users, quests, applications, certificates and payout history. Each browser gets a separate seed and clock. Role checks are for demo UX only, not a real security boundary. The seed has 18 available listings and four completed listings across nine markets. Map tiles require internet. Region options represent first-level divisions with approximate points. English UI, stored language preference. No real payments, no external database, no secrets or paid integrations. Keep all real personal information out.
+
+The prior SQL implementation is preserved in Git history and the separate v3 local installer. A real launch needs server authentication, persistent SQL, row-level authorization, privacy and legal review, payment infrastructure and regional safety policies.

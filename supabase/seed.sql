@@ -1,2 +1,0 @@
--- No auth/users or actual employers are inserted. The four markets are in migration 0001.
--- Synthetic listings are generated in src/lib/demo.ts, independently of this database.
