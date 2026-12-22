@@ -203,3 +203,5 @@ html[data-theme=dark] .chip,html[data-theme=dark] .crew-chip,html[data-theme=dar
 @media(prefers-reduced-motion:reduce){.mastery-bar>span,.toast,.drawer{transition:none!important;animation:none!important}}
 
 @media(max-width:639px){.dock-item{padding:6px 1px;font-size:9px;min-width:35px}.dock-icon{width:19px;height:19px}}
+
+.workspace-view{animation-fill-mode:backwards}

@@ -15,3 +15,5 @@ Use quick Quester View or Boss View. Demo usernames quester / owner; PIN 1234. U
 database/schema.sql and database/seed.sql; runtime seed source src/lib/demo.ts. Local API is loopback-only and demo-only; no secure auth/RLS, no concurrent multi-user support, no real banking. Supabase migrations remain draft future production path. Legal copy is draft only. 
 ## Deployment
 Existing GitHub and Vercel project. No secrets, real personal data, paid services or contest submission.
+
+The refreshed seed contains 99 quests, 54 applications, 27 agreed records, nine submitted work items for immediate Boss review and preloaded fictional bank preferences. Limited timers use a browser-persisted simulation anchor. Reset demo restarts the fictional clock without deleting saved profiles/preferences.
