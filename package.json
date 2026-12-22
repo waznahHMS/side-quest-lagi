@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "node scripts/local.mjs dev",
     "build": "next build",
-    "start": "next start",
+    "start": "node scripts/local.mjs start",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -25,6 +25,6 @@
     "autoprefixer": "^10.4.21"
   },
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=22.13.0"
   }
 }

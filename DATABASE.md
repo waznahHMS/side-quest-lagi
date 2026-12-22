@@ -19,3 +19,6 @@ Owner-declared work conditions, recorded/confirmed/disputed payment state, worke
 
 ## Account profiles (local demo)
 Each Quester or Quest Owner can edit a role-specific profile under My profile. Profile data persists per account ID in the existing demo state; crew preference remains private to discovery. Questers share their self-described skills, languages, availability and experience with owners reviewing applications. Owner business details and work practices appear on quest cards, and the business name is used for future postings. No real contact details, IDs, documents or verification are collected. Existing listing titles and work history are preserved. Profile data is local to this browser, not secure or synchronized. Production will require explicit field-level sharing permissions and validated profile updates.
+
+## v2 local SQLite
+`database/schema.sql` defines account, quest, application, profile, preferences, work-record, payout and metadata tables. `src/app/api/demo-state/route.ts` uses Node SQLite and atomic transactions. Runtime seeds `initialState()` and uses exact minor units; hosted preview is browser-only. Local-only snapshot endpoint is not a production API; no real information should be entered. A hosted database requires approved provisioning, secure authentication and tested authorization.

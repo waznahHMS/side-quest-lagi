@@ -21,3 +21,6 @@ A comfortable, original modern adventurer's guild. Keep the approved colors, use
 
 ## Floating navigation & interaction
 The dashboard uses a fixed, centered pine-colored bottom dock with gold active destinations, Lucide icons and short mobile labels. Safe-area spacing preserves access to content and touch targets. Brief view-entry, press and hover feedback use CSS only, with no looping motion; reduced-motion preference disables the effects.
+
+## v2
+Alabaster #FAF9F6, Slate #0F172A, Emerald #10B981, Amber #F59E0B, Coral #F43F5E. Dark mode #0B0F19 and #131A2A. Geometric sans/monospace fallbacks, sticky role switch and floating dock. CSS motion respects reduced motion.

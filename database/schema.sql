@@ -1,0 +1,11 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE IF NOT EXISTS accounts(id TEXT PRIMARY KEY,role TEXT NOT NULL CHECK(role IN ('quester','owner')),payload TEXT NOT NULL CHECK(json_valid(payload)));
+CREATE TABLE IF NOT EXISTS quests(id TEXT PRIMARY KEY,owner_id TEXT NOT NULL,market TEXT NOT NULL,amount_minor INTEGER NOT NULL CHECK(amount_minor>0),payload TEXT NOT NULL CHECK(json_valid(payload)));
+CREATE TABLE IF NOT EXISTS applications(id TEXT PRIMARY KEY,quest_id TEXT NOT NULL REFERENCES quests(id) ON DELETE CASCADE,quester_id TEXT NOT NULL,stage TEXT NOT NULL,payload TEXT NOT NULL CHECK(json_valid(payload)),UNIQUE(quest_id,quester_id));
+CREATE TABLE IF NOT EXISTS profiles(account_id TEXT PRIMARY KEY,payload TEXT NOT NULL CHECK(json_valid(payload)));
+CREATE TABLE IF NOT EXISTS preferences(account_id TEXT PRIMARY KEY,payload TEXT NOT NULL CHECK(json_valid(payload)));
+CREATE TABLE IF NOT EXISTS work_records(application_id TEXT PRIMARY KEY REFERENCES applications(id) ON DELETE CASCADE,payload TEXT NOT NULL CHECK(json_valid(payload)));
+CREATE TABLE IF NOT EXISTS payout_records(application_id TEXT PRIMARY KEY REFERENCES applications(id) ON DELETE CASCADE,amount_minor INTEGER NOT NULL,currency TEXT NOT NULL,status TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS demo_meta(id INTEGER PRIMARY KEY CHECK(id=1),payload TEXT NOT NULL CHECK(json_valid(payload)));
+CREATE INDEX IF NOT EXISTS quest_market ON quests(market);
+CREATE INDEX IF NOT EXISTS application_quester ON applications(quester_id);

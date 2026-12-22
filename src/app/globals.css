@@ -174,3 +174,32 @@ body{background:radial-gradient(ellipse at 10% 0%,#fffdf8 0,transparent 46%),var
  .dock-item:hover .dock-icon,.dock-item:active,.quest-card:hover,.btn:active,.secondary:active,.quest-card-top button:active svg{transform:none}
 }
 @media print{.floating-dock{display:none!important}.dashboard-shell{padding-bottom:0}}
+
+/* Modern Quest Board v2 */
+:root{--canvas:#faf9f6;--surface:#fff;--border:#e5e7eb;--ink:#0f172a;--muted:#475569;--accent:#059669;--warm:#f59e0b}
+html[data-theme=dark]{color-scheme:dark;--canvas:#0b0f19;--surface:#131a2a;--border:#293449;--ink:#f1f5f9;--muted:#b8c4d5;--accent:#34d399;--warm:#fbbf24}
+body{background:var(--canvas);color:var(--ink);font-family:Inter,Arial,sans-serif}
+.panel,.field,.secondary,.auth-panel,.coverage-box,.pay-planner,.payment-panel,.quest-details,.rank-card{background:var(--surface);border-color:var(--border);color:var(--ink)}
+.text-slate{color:var(--muted)!important}.text-guild{color:var(--accent)!important}
+.text-pine{color:var(--ink)}.bg-parchment{background:var(--canvas)}.bg-white{background:var(--surface)}
+.btn{background:#047857;color:white}.btn:hover{background:#065f46}
+.secondary:hover{background:var(--canvas)}
+.guild-header{background:#0f172af2;backdrop-filter:blur(15px);border-color:#10b981}
+.hero,.auth-hero{background-color:#0f172a}.hero h1,.auth-headline{font-family:Inter,Arial,sans-serif;font-weight:750;letter-spacing:-.04em}
+.floating-dock{background:#0f172af2;border-color:#10b98170}.dock-item[aria-pressed=true]{background:#10b981;border-color:#34d399;color:#062c21}
+.stats .panel{border-top:3px solid #10b981}.quest-card:hover{border-color:#10b981;transform:translateY(-2px)}
+.quest-card .availability.available,.trust-badge{background:#d1fae5;color:#065f46}.trust-badge,.urgent-badge{display:inline-flex;align-items:center;gap:5px;border-radius:100px;padding:6px 9px;font-size:12px;font-weight:700}
+.urgent-badge{background:#ffe4e6;color:#9f1239;font-family:monospace}.limited-hero{border:1px solid #f43f5e;background:linear-gradient(120deg,var(--surface),#f43f5e10)}
+.role-switch{display:flex;gap:3px;padding:3px;border:1px solid #ffffff40;border-radius:999px}.role-switch button{padding:5px 10px;border-radius:999px;font-size:11px;min-height:32px}.role-switch button[aria-pressed=true]{background:#10b981;color:#062c21}
+.mastery-bar{height:10px;border-radius:999px;background:var(--border);overflow:hidden}.mastery-bar>span{display:block;height:100%;background:linear-gradient(90deg,#10b981,#f59e0b);border-radius:999px;transition:width .35s ease}
+.modal-backdrop{position:fixed;inset:0;z-index:100;background:#0b0f19a0;display:grid;place-items:center;padding:16px;backdrop-filter:blur(5px)}.modal-panel{width:min(100%,540px);max-height:85dvh;overflow:auto;background:var(--surface);border:1px solid var(--border);padding:24px;border-radius:24px;box-shadow:0 24px 80px #0004}
+.consent-box{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--border);border-radius:12px;font-size:13px}.consent-box small{display:block;color:var(--muted)}
+.legal-footer{max-width:1280px;margin:32px auto 0;padding:20px;border-top:1px solid var(--border);font-size:13px}.legal-link{font-size:12px;text-decoration:underline;color:var(--muted)}
+.toast{position:fixed;top:95px;right:18px;z-index:75;max-width:min(92vw,400px);padding:14px 18px;display:flex;gap:16px;align-items:center;justify-content:space-between;background:#0f172a;color:white;border:1px solid #10b981;border-radius:14px;box-shadow:0 8px 30px #0003;animation:workspace-in .2s ease}.toast button{min-height:28px}
+.map-canvas{height:clamp(360px,55vh,560px);position:relative;overflow:hidden;border:1px solid var(--border);border-radius:18px;background-color:var(--canvas);background-image:linear-gradient(#10b98115 1px,transparent 1px),linear-gradient(90deg,#10b98115 1px,transparent 1px);background-size:40px 40px}.map-compass{position:absolute;top:12px;right:12px;text-align:center;font-size:12px}.map-point{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:5px;font-size:11px;font-weight:700}.map-pin{border-radius:100px;background:#10b981;color:#062c21;padding:7px;display:flex;gap:3px;align-items:center;box-shadow:0 0 0 6px #10b98125}.map-pin.urgent{background:#f43f5e;color:white;box-shadow:0 0 0 6px #f43f5e25}.drawer{position:fixed;right:0;bottom:100px;top:84px;overflow:auto;width:min(95vw,430px);background:var(--surface);padding:25px;z-index:70;border:1px solid var(--border);border-radius:20px 0 0 20px;box-shadow:0 12px 50px #0003;animation:workspace-in .2s ease}
+.certificate-card{border:1px solid #f59e0b;background:linear-gradient(145deg,var(--surface),#f59e0b0b)}.font-mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+html[data-theme=dark] .chip,html[data-theme=dark] .crew-chip,html[data-theme=dark] .status-chip{background:#223b36;color:#bddfcb;border-color:#34584c}html[data-theme=dark] .quest-card-top{background:#1e3541}html[data-theme=dark] .quest-icon{background:#223b36;color:#34d399;border-color:#34584c}html[data-theme=dark] .text-pine{color:var(--ink)}
+@media(max-width:639px){.floating-dock{max-width:calc(100% - 14px);width:calc(100% - 14px)}.dock-item{min-width:38px;font-size:9px}.guild-header{position:relative}.role-switch{width:100%;justify-content:center}.role-switch button{flex:1}.toast{top:12px}.drawer{top:12px}}
+@media(prefers-reduced-motion:reduce){.mastery-bar>span,.toast,.drawer{transition:none!important;animation:none!important}}
+
+@media(max-width:639px){.dock-item{padding:6px 1px;font-size:9px;min-width:35px}.dock-icon{width:19px;height:19px}}

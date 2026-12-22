@@ -15,3 +15,6 @@ Quester: private take-home estimate using user-entered expenses and total travel
 
 ## Account profiles (local demo)
 Each Quester or Quest Owner can edit a role-specific profile under My profile. Profile data persists per account ID in the existing demo state; crew preference remains private to discovery. Questers share their self-described skills, languages, availability and experience with owners reviewing applications. Owner business details and work practices appear on quest cards, and the business name is used for future postings. No real contact details, IDs, documents or verification are collected. Existing listing titles and work history are preserved. Profile data is local to this browser, not secure or synchronized. Production will require explicit field-level sharing permissions and validated profile updates.
+
+## Modern Quest Board v2
+Nine country simulation, quick role switching (Quester/Boss), onboarding and posting wizards, explicit consent, limited quests, city-center map, rewards, editable skills and availability, local-only demo payout settings, export and account deletion. Verification labels, signature and money are fictional. Draft English policies and translations are not production-ready.
