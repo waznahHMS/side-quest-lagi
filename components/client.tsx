@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,useState,type ReactNode} from "react";
 import {act} from "@/lib/demo-store";
+import {ZodError} from "zod";
 import {useRouter} from "next/navigation";
 import {X,CheckCircle2,AlertCircle} from "lucide-react";
 export type Payload=Record<string,unknown>;
@@ -13,7 +14,7 @@ export function useAction(){
  setNotice({message:r.message,error:false});
  if(r.data){const blob=new Blob([JSON.stringify(r.data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="side-quest-lagi-data.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
  if(r.redirect){router.push(r.redirect)}return true;
- }catch(e){setNotice({message:e instanceof Error?e.message:"Request failed",error:true});return false}finally{setBusy(false)}
+ }catch(e){setNotice({message:e instanceof ZodError?e.issues[0]?.message??"Please check your information.":e instanceof Error?e.message:"Request failed",error:true});return false}finally{setBusy(false)}
  }
  return {run,busy,toast:notice&&<div role="status" className="toast">{notice.error?<AlertCircle size={21}/>:<CheckCircle2 size={21}/>}<span>{notice.message}</span><button type="button" aria-label="Dismiss" onClick={()=>setNotice(null)}><X size={18}/></button></div>};
 }

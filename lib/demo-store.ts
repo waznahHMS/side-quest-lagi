@@ -32,6 +32,12 @@ const text=(max=200)=>z.string().trim().min(1).max(max);
 const optional=(max=500)=>z.string().trim().max(max);
 const url=z.string().max(1000).refine(v=>!v||/^https?:\/\//i.test(v)&&(()=>{try{return !!new URL(v).hostname}catch{return false}})(),"Use an http or https link");
 const consent=z.literal(true);
+export const signupIdentitySchema=z.object({
+ name:z.string().trim().min(1,"Enter a fictional name.").max(100,"Name must be 100 characters or fewer."),
+ email:z.string().trim().email("Enter a valid demo email.").max(254,"Email is too long.").refine(v=>v.toLowerCase().endsWith(".invalid"),"Use a fictional email ending in .invalid, such as player@example.invalid."),
+ password:z.string().min(10,"Choose a demo password with at least 10 characters.").max(128,"Password must be 128 characters or fewer."),
+ role:z.enum(["QUESTER","BOSS"])
+});
 const regionFields={country:text(2),region:text(100)};
 function region(country:string,region:string){const m=getMarket(country);if(!m||!getRegion(country,region))throw Error("Select a valid country and region.");return m}
 const dataURL=(v:string,kind:"image"|"pdf")=>!v||(v.length<1_500_000&&(kind==="image"?/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/: /^data:application\/pdf;base64,[A-Za-z0-9+/=]+$/).test(v));
@@ -49,7 +55,7 @@ export async function act(raw:Record<string,unknown>):Promise<Result>{
  if(["demo","login","signup"].includes(String(action))&&u)throw Error("Sign out before changing accounts.");
  if(action==="demo"){const role=z.enum(["QUESTER","BOSS"]).parse(raw.role);const user=s.users.find(u=>u.demo&&u.role===role);if(!user)throw Error("Demo account unavailable.");s.session=user.id;return done("Welcome back!",home(role))}
  if(action==="login"){const p=z.object({email:z.string().email(),password:z.string().min(1).max(128)}).parse(raw);const account=s.users.find(x=>x.email===p.email.toLowerCase());if(!account||!account.passwordSalt||await digest(p.password,account.passwordSalt)!==account.passwordDigest)throw Error("Invalid email or demo password. Use the demo buttons for seeded accounts.");s.session=account.id;return done("Signed in.",home(account.role))}
- if(action==="signup"){const p=z.object({...regionFields,name:text(100),email:z.string().email().max(254).refine(v=>v.toLowerCase().endsWith(".invalid"),"Use a fictional email ending in .invalid, e.g. player@example.invalid"),password:z.string().min(10).max(128),role:z.enum(["QUESTER","BOSS"]),consent}).parse(raw);const m=region(p.country,p.region);if(s.users.some(u=>u.email===p.email.toLowerCase()))throw Error("That email is already registered.");const salt=id();const user:User={id:id(),role:p.role,name:p.name,email:p.email.toLowerCase(),passwordSalt:salt,passwordDigest:await digest(p.password,salt),organization:"",country:p.country,region:p.region,timezone:m.timezone,language:"en",theme:"system",verified:false,demo:false,openToQuests:p.role==="QUESTER",bio:"",avatar:null,cv:null,cvName:null,portfolio:"",linkedin:"",social:"",crewPreference:"MIXED",analytics:false,skills:[],availability:null,payoutAccount:null,agreedTermsAt:now()};s.users.push(user);s.session=user.id;return done("Account created!",home(user.role))}
+ if(action==="signup"){const p=signupIdentitySchema.extend({...regionFields,consent}).parse(raw);const m=region(p.country,p.region);if(s.users.some(u=>u.email===p.email.toLowerCase()))throw Error("That email is already registered.");const salt=id();const user:User={id:id(),role:p.role,name:p.name,email:p.email.toLowerCase(),passwordSalt:salt,passwordDigest:await digest(p.password,salt),organization:"",country:p.country,region:p.region,timezone:m.timezone,language:"en",theme:"system",verified:false,demo:false,openToQuests:p.role==="QUESTER",bio:"",avatar:null,cv:null,cvName:null,portfolio:"",linkedin:"",social:"",crewPreference:"MIXED",analytics:false,skills:[],availability:null,payoutAccount:null,agreedTermsAt:now()};s.users.push(user);s.session=user.id;return done("Account created!",home(user.role))}
  if(!u)throw Error("Please sign in.");
  if(action==="logout"){s.session=null;return done("Signed out.","/login")}
  if(action==="profile"){
