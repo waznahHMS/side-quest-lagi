@@ -41,6 +41,17 @@ model User {
   passwordHash String
   role Role
   name String
+  preferredName String @default("")
+  usePreferredName Boolean @default(false)
+  gender String @default("Prefer not to say")
+  ageRange String @default("Prefer not to say")
+  contactEmail String @default("")
+  contactPhone String @default("")
+  contactMethod String @default("Email")
+  emergencyName String @default("")
+  emergencyRelationship String @default("")
+  emergencyPhone String @default("")
+  deletionScheduledAt DateTime?
   organization String @default("")
   country String
   region String
@@ -69,6 +80,7 @@ model User {
   applications Application[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  @@index([deletionScheduledAt])
 }
 model Session {
   id String @id @default(cuid())
