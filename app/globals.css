@@ -11,3 +11,13 @@
 @media(max-width:600px){.shell{padding:18px 14px 42px}.panel{padding:17px}.grid2,.grid3{grid-template-columns:1fr}.navlink{font-size:.75rem}.nav .brand{font-size:1.1rem}.leaflet-container{height:400px}.toast{bottom:12px;right:12px}.hero{gap:15px}.modal{padding:20px}.footer{padding:18px}.auth{margin:24px auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media print{body *{visibility:hidden}.certificate,.certificate *{visibility:visible}.certificate{position:absolute;inset:0;color:#111;background:white;box-shadow:none}.no-print{display:none!important}}
+
+/* Policy dialogs are native top-layer modals, including above quest drawers. */
+.legal-link{display:inline;background:none;border:0;padding:0;color:inherit;text-decoration:underline;text-underline-offset:3px;font:inherit;cursor:pointer}
+.legal-link:hover{text-decoration-thickness:2px}
+.legal-dialog{position:fixed;inset:0;margin:auto;width:min(620px,calc(100% - 32px));max-height:min(86vh,calc(100% - 32px));max-height:min(86dvh,calc(100% - 32px));padding:0;border:0;background:transparent;color:var(--ink);overflow:auto;border-radius:20px;box-shadow:4px 4px 0 var(--shadow)}
+.legal-dialog::backdrop{background:#10131ab8;backdrop-filter:blur(3px)}
+.legal-content{box-shadow:none;color:var(--ink)}
+body:has(.legal-dialog[open]){overflow:hidden}
+@media(prefers-reduced-motion:no-preference){.legal-dialog[open]{animation:legal-enter .18s ease-out}@keyframes legal-enter{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}}
+@media(max-width:480px){.legal-content{padding:18px}.legal-dialog h2{font-size:1.45rem}}

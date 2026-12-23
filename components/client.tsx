@@ -18,7 +18,7 @@ export function useAction(){
  return {run,busy,toast:notice&&<div role="status" className="toast">{notice.error?<AlertCircle size={21}/>:<CheckCircle2 size={21}/>}<span>{notice.message}</span><button type="button" aria-label="Dismiss" onClick={()=>setNotice(null)}><X size={18}/></button></div>};
 }
 export function Modal({title,children,close,drawer=false}:{title:string;children:ReactNode;close:()=>void;drawer?:boolean}){
- useEffect(()=>{const prev=document.body.style.overflow;document.body.style.overflow="hidden";function key(e:KeyboardEvent){if(e.key==="Escape")close()}window.addEventListener("keydown",key);return()=>{document.body.style.overflow=prev;window.removeEventListener("keydown",key)}},[close]);
+ useEffect(()=>{const prev=document.body.style.overflow;document.body.style.overflow="hidden";function key(e:KeyboardEvent){if(e.key==="Escape"&&!document.querySelector("dialog[open]"))close()}window.addEventListener("keydown",key);return()=>{document.body.style.overflow=prev;window.removeEventListener("keydown",key)}},[close]);
  return <div className={"overlay "+(drawer?"drawer":"")} onClick={close}><section role="dialog" aria-modal="true" aria-label={title} className="panel modal" onClick={e=>e.stopPropagation()}><div className="flex justify-between items-start gap-4"><h2>{title}</h2><button className="icon-button" onClick={close} aria-label="Close"><X/></button></div>{children}</section></div>
 }
 export function Theme({mode}:{mode:string}){
