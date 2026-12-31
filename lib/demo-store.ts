@@ -22,6 +22,15 @@ function initial():State{
  for(const a of copy.apps){for(const k of ["createdAt","agreedSafetyAt","acceptedAt","completedAt"] as const){if(a[k])a[k]=dated(new Date(a[k]!).getTime()+offset)}if(a.certificate)a.certificate.issuedAt=dated(new Date(a.certificate.issuedAt).getTime()+offset);if(a.payout)a.payout.recordedAt=dated(new Date(a.payout.recordedAt).getTime()+offset);}
  copy.users=copy.users.map(u=>({...((u.demo&&u.role==="QUESTER")?demoQuesterDetails:emptyQuesterDetails),...u}));copy.session=null;return copy;
 }
+// Add the new catalog to existing browsers without replacing their saved records.
+function mergeRegionalExpansion(s:State){
+ const known=new Set(s.quests.map(q=>q.id));
+ const missing=new Set(seed.quests.filter(q=>q.id.startsWith("seed-expansion-2026-")&&!known.has(q.id)).map(q=>q.id));
+ if(!missing.size)return;
+ const bosses=new Set(s.users.filter(u=>u.demo&&u.role==="BOSS").map(u=>u.id));
+ const additions=initial().quests.filter(q=>missing.has(q.id)&&bosses.has(q.bossId));
+ s.quests.push(...additions);
+}
 function purgeExpired(s:State){
  const expired=new Set(s.users.filter(u=>!u.demo&&u.deletionScheduledAt&&Date.parse(u.deletionScheduledAt)<=Date.now()).map(u=>u.id));
  if(expired.size){const owned=new Set(s.quests.filter(q=>expired.has(q.bossId)).map(q=>q.id));s.apps=s.apps.filter(a=>!expired.has(a.questerId)&&!owned.has(a.questId));s.quests=s.quests.filter(q=>!owned.has(q.id));s.users=s.users.filter(u=>!expired.has(u.id));for(const q of s.quests){if(q.status==="FILLED"&&Date.parse(q.expiresAt)>Date.now()&&s.apps.filter(a=>a.questId===q.id&&["ACCEPTED","COMPLETED"].includes(a.status)).length<q.slots)q.status="OPEN"}}
@@ -29,7 +38,7 @@ function purgeExpired(s:State){
 }
 export function read():State{
  const raw=localStorage.getItem(KEY);
- if(raw){try{const s=JSON.parse(raw);if(Array.isArray(s.users)&&Array.isArray(s.quests)&&Array.isArray(s.apps)){const state=s as State;state.users=state.users.map(u=>({...((u.demo&&u.role==="QUESTER")?demoQuesterDetails:emptyQuesterDetails),...u}));purgeExpired(state);const normalized=JSON.stringify(state);if(normalized!==raw){try{localStorage.setItem(KEY,normalized)}catch{/* Keep existing data intact if storage is full. */}}return state;}}catch{}}
+ if(raw){try{const s=JSON.parse(raw);if(Array.isArray(s.users)&&Array.isArray(s.quests)&&Array.isArray(s.apps)){const state=s as State;state.users=state.users.map(u=>({...((u.demo&&u.role==="QUESTER")?demoQuesterDetails:emptyQuesterDetails),...u}));purgeExpired(state);mergeRegionalExpansion(state);const normalized=JSON.stringify(state);if(normalized!==raw){try{localStorage.setItem(KEY,normalized)}catch{/* Keep existing data intact if storage is full. */}}return state;}}catch{}}
  const s=initial();localStorage.setItem(KEY,JSON.stringify(s));return s;
 }
 function write(s:State){localStorage.setItem(KEY,JSON.stringify(s));window.dispatchEvent(new Event(EVENT));}

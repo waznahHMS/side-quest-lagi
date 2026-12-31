@@ -17,7 +17,7 @@ Open http://localhost:3000/login. Use Demo Quester or Demo Boss. Sign out before
 5. Register a synthetic disposable account to test separate sign-in, export and the 30-day deletion/recovery flow.
 
 ## Data and architecture
-The localStorage state holds fictional users, quests, applications, certificates and payout history. Each browser gets a separate seed and clock. Role checks are for demo UX only, not a real security boundary. The seed has 18 available listings and four completed listings across nine markets. Map tiles require internet. Region options represent first-level divisions with approximate points. English UI, stored language preference. No real payments, no external database, no secrets or paid integrations. Keep all real personal information out.
+The localStorage state holds fictional users, quests, applications, certificates and payout history. Each browser gets a separate seed and clock. Role checks are for demo UX only, not a real security boundary. The seed has 54 initial available listings (36 open and 18 limited) and four completed listings across nine markets. Four additional listings per market are merged into existing browser data once, without clearing user records. Map tiles require internet. Region options represent first-level divisions with approximate points. English UI, stored language preference. No real payments, no external database, no secrets or paid integrations. Keep all real personal information out.
 
 The prior SQL implementation is preserved in Git history and the separate v3 local installer. A real launch needs server authentication, persistent SQL, row-level authorization, privacy and legal review, payment infrastructure and regional safety policies.
 
